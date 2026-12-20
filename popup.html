@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Drive 3D Viewer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Drive 3D Viewer</h1>
+
+  <section id="perm" hidden>
+    <p>Allow access to Google Drive so the viewer can load your files (needed once, mostly in Firefox/Zen).</p>
+    <button id="grant" class="primary" type="button">Allow Drive access</button>
+  </section>
+
+  <form id="linkForm">
+    <label for="link">Drive link or file ID</label>
+    <input id="link" type="text" placeholder="https://drive.google.com/file/d/…" autocomplete="off" spellcheck="false">
+    <button class="primary" type="submit">Open in 3D</button>
+    <p id="err" class="err" hidden></p>
+  </form>
+
+  <button id="local" type="button">Open a local STL / 3MF…</button>
+
+  <fieldset>
+    <legend>Thumbnails in Drive</legend>
+    <label class="row"><input type="checkbox" id="thumbs"> Show 3D previews in Drive</label>
+    <label class="row">Skip files larger than <input type="number" id="maxMB" min="1" max="2000" step="1"> MB</label>
+    <label class="row">Preview colour <input type="color" id="tcolor"></label>
+    <button id="clear" type="button">Clear thumbnail cache <span id="count"></span></button>
+  </fieldset>
+
+  <p class="hint">In Drive: select an <b>.stl</b> / <b>.3mf</b> and click the blue <i>View in 3D</i> button, double-click it, or press <kbd>Alt</kbd>+<kbd>3</kbd>. Shift+double-click keeps Drive's default.</p>
+  <script src="popup.js"></script>
+</body>
+</html>

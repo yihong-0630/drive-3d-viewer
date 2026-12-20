@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D Viewer</title>
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <header id="bar">
+    <div class="title">
+      <strong id="fileName">3D Viewer</strong>
+      <span id="stats"></span>
+    </div>
+    <div class="tools" id="tools" hidden>
+      <div class="group" role="group" aria-label="Camera">
+        <button type="button" data-view="iso" title="Isometric (I)">Iso</button>
+        <button type="button" data-view="front" title="Front (F)">Front</button>
+        <button type="button" data-view="right" title="Right (R)">Right</button>
+        <button type="button" data-view="top" title="Top (T)">Top</button>
+      </div>
+      <div class="group">
+        <button type="button" id="wire" aria-pressed="false" title="Wireframe (W)">Wireframe</button>
+        <button type="button" id="gridBtn" aria-pressed="true" title="Grid (G)">Grid</button>
+        <label class="color" title="Model colour"><input type="color" id="color" value="#4f8fe8"></label>
+      </div>
+      <div class="group">
+        <button type="button" id="shot" title="Save a PNG screenshot">PNG</button>
+        <a id="download" class="btn" download>Download file</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <canvas id="canvas"></canvas>
+
+    <div id="overlay" class="overlay">
+      <div class="card" id="card">
+        <div id="spinner" class="spinner" hidden></div>
+        <p id="msg">Drop an <b>.stl</b> or <b>.3mf</b> file here</p>
+        <div id="progress" class="progress" hidden><div></div></div>
+        <button type="button" id="grant" class="primary" hidden>Allow Google Drive access</button>
+        <label id="pick" class="btn primary">Choose file…<input type="file" id="file" accept=".stl,.3mf,model/stl,model/3mf" hidden></label>
+        <p class="note">Everything is rendered locally in your browser. No upload, no third-party service.</p>
+      </div>
+    </div>
+
+    <div id="dropHint" class="drop-hint" hidden>Drop to open</div>
+    <div class="help">Drag: rotate · Right-drag / Shift-drag: pan · Scroll: zoom · Double-click: focus point</div>
+  </main>
+
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>

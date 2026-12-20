@@ -1,0 +1,7 @@
+dist/
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+.web-extension-id
+web-ext-artifacts/
